@@ -182,6 +182,19 @@ Inhibits startup screen on the first unrecognised option."
 	      ("<f2>" . eglot-rename)
 	      ("<f12>" . xref-find-definitions)))
 
+;; 1. AsciiDoc editing
+(use-package adoc-mode
+  :ensure t
+  :mode ("\\.adoc\\'" "\\.asciidoc\\'"))
+
+;; 2. Edit & preview the external .dot file directly in Emacs
+(use-package graphviz-dot-mode
+  :ensure t
+  :mode "\\.dot\\'"
+  :config
+  (setq graphviz-dot-indent-width 4
+        graphviz-dot-preview-extension "svg")) ; Renders crisp SVGs in Emacs
+
 ;;
 ;; Enable ido mode
 ;;
